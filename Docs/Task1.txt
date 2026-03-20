@@ -1,0 +1,51 @@
+TASK 1: Mini SaaS System Design + Implementation (Architecture + Code)
+
+Problem Statement
+
+Build a "Multi-Tenant Task Management System" for multiple companies.
+
+Each company should have:
+  - Admin
+  - Team Members
+  - Projects
+  - Tasks
+  - Task status (Todo, In Progress, Done)
+  - Due dates
+  - Activity logs
+
+Requirements
+
+Functional
+
+1. Multiple companies can sign up
+2. Each company's data must be isolated
+3. Admin can:
+   o Create users
+   o Create projects
+4. Users can:
+   o Create tasks
+   o Update status
+   o Assign tasks
+5. Activity log must track changes
+
+Non-Functional
+  - Should handle 10,000+ users
+  - Secure authentication
+  - API-based architecture
+  - Proper database indexing
+  - Clean code structure
+  - Proper Pagination
+
+Deliverables
+
+1. Source code
+2. README explaining:
+   o Architecture
+   o Scaling strategy
+   o Security considerations
+   o Database design decisions
+3. Database schema diagram
+4. API documentation (Swagger/Postman)
+
+Time Expectation
+Suggested time: 1 – 2 days

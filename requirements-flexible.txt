@@ -1,0 +1,13 @@
+# Multi-Tenant Task Management System
+# Without version pins — install latest compatible versions
+# Usage: pip install -r requirements-flexible.txt
+
+Django
+djangorestframework
+psycopg[binary]
+djangorestframework-simplejwt
+django-filter
+django-cors-headers
+django-environ
+whitenoise
+requests

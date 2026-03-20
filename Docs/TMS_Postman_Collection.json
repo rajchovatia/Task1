@@ -1,0 +1,1024 @@
+{
+  "info": {
+    "_postman_id": "5c252f98-071e-4c27-94f8-c16b96a79f4a",
+    "name": "TMS - Multi-Tenant Task Management System",
+    "description": "Complete API collection for the Multi-Tenant Task Management System.\n\nSetup:\n1. Register a company or login to get tokens\n2. Copy the access token to the 'token' collection variable\n3. All authenticated requests use Bearer token automatically",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47666333",
+    "_collection_link": "https://go.postman.co/collection/47666333-5c252f98-071e-4c27-94f8-c16b96a79f4a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Company",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"company_name\": \"Raj Dev LTD\",\n    \"company_slug\": \"raj-dev-ltd\",\n    \"email\": \"rajpatel@gmail.com\",\n    \"password\": \"rajpatel123\",\n    \"full_name\": \"Raj Patel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/auth/register/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "auth",
+                "register",
+                ""
+              ]
+            },
+            "description": "Register a new company with admin user. Returns company details, admin user, and JWT tokens."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.access) {",
+                  "    pm.collectionVariables.set('token', jsonData.access);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"rajpatel@gmail.com\",\n    \"password\": \"rajpatel@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/auth/login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "Login with email and password. Returns JWT access + refresh tokens. Access token is auto-saved to collection variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NjYwMjMyMSwiaWF0IjoxNzc0MDEwMzIxLCJqdGkiOiJlZTk5MWIxOTIxMTI0YjdhYTU4YzBhYzg3ZmJmNWYwMCIsInVzZXJfaWQiOiIyYTk4NWQ3OC05ZDY2LTRiZTMtYTEzYi05YjQ3ZTJjOGFjY2QiLCJ0ZW5hbnRfaWQiOiJmM2NkNzcyOC04ZGMxLTQ1ODQtYjM5My0xZjhkZWEwZWEyNTQiLCJyb2xlIjoiYWRtaW4iLCJmdWxsX25hbWUiOiJSYWogUGF0ZWwiLCJlbWFpbCI6InJhanBhdGVsQGdtYWlsLmNvbSJ9.f-LPj28TV9_JGIWgLr_m8NmzQiG2nxKq1KIlW3PiZ-0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/auth/token/refresh/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "auth",
+                "token",
+                "refresh",
+                ""
+              ]
+            },
+            "description": "Get a new access token using a valid refresh token."
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"old_password\": \"rajpatel123\",\n    \"new_password\": \"rajpatel@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/auth/password/change/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "auth",
+                "password",
+                "change",
+                ""
+              ]
+            },
+            "description": "Change password for the currently logged-in user."
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints - register, login, logout, refresh token, change password."
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "My Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                ""
+              ]
+            },
+            "description": "Get the current logged-in user's profile."
+          },
+          "response": []
+        },
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/?page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "role",
+                  "value": "member",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "List all users in the company. Admin only. Supports search by name/email and filter by role."
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set('user_id', jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"jeeldev1@gmail.com\",\n    \"password\": \"jeeldev@123\",\n    \"full_name\": \"Jeel Dev\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                ""
+              ]
+            },
+            "description": "Create a new user in the company. Admin only. User ID is auto-saved."
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}",
+                ""
+              ]
+            },
+            "description": "Get details of a specific user. Admin only."
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"full_name\": \"John Updated\",\n    \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}",
+                ""
+              ]
+            },
+            "description": "Update user details (name, role). Admin only."
+          },
+          "response": []
+        },
+        {
+          "name": "Deactivate User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}",
+                ""
+              ]
+            },
+            "description": "Deactivate a user (soft delete). Admin only. User cannot login after deactivation."
+          },
+          "response": []
+        }
+      ],
+      "description": "User management endpoints. Admin can create, view, update, and deactivate users."
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "is_archived",
+                  "value": "false",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all projects in the company. Supports search by name and filter by archived status."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set('project_id', jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Website Redesign Raj dev\",\n    \"description\": \"Redesign the company website with new branding\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/projects/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                ""
+              ]
+            },
+            "description": "Create a new project. Admin only. Creator is auto-added as member. Project ID is auto-saved."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                ""
+              ]
+            },
+            "description": "Get details of a specific project."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Website Redesign Raj dev v2\",\n    \"description\": \"Updated project description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                ""
+              ]
+            },
+            "description": "Update project name or description. Admin only."
+          },
+          "response": []
+        },
+        {
+          "name": "Archive Project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                ""
+              ]
+            },
+            "description": "Archive a project (soft delete). Admin only. Archived projects are hidden from default list."
+          },
+          "response": []
+        },
+        {
+          "name": "List Project Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/members/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                "members",
+                ""
+              ]
+            },
+            "description": "List all members of a project."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Project Member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": \"{{user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/members/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                "members",
+                ""
+              ]
+            },
+            "description": "Add a user as project member. Admin only. User must be in the same company."
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Project Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/{{project_id}}/members/{{user_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "projects",
+                "{{project_id}}",
+                "members",
+                "{{user_id}}",
+                ""
+              ]
+            },
+            "description": "Remove a member from a project. Admin only."
+          },
+          "response": []
+        }
+      ],
+      "description": "Project management. Admin creates/updates/archives projects. All users can view."
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/?project={{project_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "project",
+                  "value": "{{project_id}}"
+                },
+                {
+                  "key": "status",
+                  "value": "todo",
+                  "disabled": true
+                },
+                {
+                  "key": "priority",
+                  "value": "high",
+                  "disabled": true
+                },
+                {
+                  "key": "assigned_to",
+                  "value": "{{user_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "ordering",
+                  "value": "-created_at",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all tasks. Supports filters: project, status (todo/in_progress/done), priority (low/medium/high/urgent), assigned_to, search, ordering."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set('task_id', jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"project\": \"{{project_id}}\",\n    \"title\": \"Design homepage mockup\",\n    \"description\": \"Create wireframe and visual design for the homepage\",\n    \"priority\": \"high\",\n    \"due_date\": \"2026-04-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                ""
+              ]
+            },
+            "description": "Create a new task in a project. Task ID is auto-saved. Default status is 'todo', default priority is 'medium'."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                ""
+              ]
+            },
+            "description": "Get details of a specific task."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"in_progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                ""
+              ]
+            },
+            "description": "Update task status. Values: todo, in_progress, done. When set to 'done', completed_at is auto-set."
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Task",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"assigned_to\": \"{{user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                ""
+              ]
+            },
+            "description": "Assign a task to a team member. User must be in the same company."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task Details",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Updated task title\",\n    \"priority\": \"urgent\",\n    \"due_date\": \"2026-04-20\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                ""
+              ]
+            },
+            "description": "Update task title, priority, description, or due date."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                ""
+              ]
+            },
+            "description": "Soft delete a task. Only admin or task creator can delete."
+          },
+          "response": []
+        },
+        {
+          "name": "My Assigned Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/my-tasks/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "my-tasks",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "todo",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all tasks assigned to the current logged-in user. Supports status filter."
+          },
+          "response": []
+        }
+      ],
+      "description": "Task management. Users can create tasks, update status, assign to team members."
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "All Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activity/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activity",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all activity logs for the company. Paginated (20 per page)."
+          },
+          "response": []
+        },
+        {
+          "name": "Activity by Entity Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activity/?entity_type=task",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activity",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "entity_type",
+                  "value": "task"
+                }
+              ]
+            },
+            "description": "Filter activity logs by entity type. Values: task, project, user."
+          },
+          "response": []
+        },
+        {
+          "name": "Activity for Specific Task",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activity/?entity_type=task&entity_id={{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activity",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "entity_type",
+                  "value": "task"
+                },
+                {
+                  "key": "entity_id",
+                  "value": "{{task_id}}"
+                }
+              ]
+            },
+            "description": "Get all activity logs for a specific task. Shows create, status changes, assignments, and deletes."
+          },
+          "response": []
+        },
+        {
+          "name": "Activity for Specific Project",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activity/?entity_type=project&entity_id={{project_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activity",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "entity_type",
+                  "value": "project"
+                },
+                {
+                  "key": "entity_id",
+                  "value": "{{project_id}}"
+                }
+              ]
+            },
+            "description": "Get all activity logs for a specific project."
+          },
+          "response": []
+        },
+        {
+          "name": "Activity by Action",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activity/?action=create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activity",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "create"
+                }
+              ]
+            },
+            "description": "Filter by action type. Values: create, update, delete, assign, archive, deactivate."
+          },
+          "response": []
+        }
+      ],
+      "description": "Read-only audit trail. Tracks all changes to tasks, projects, and users."
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health",
+                ""
+              ]
+            },
+            "description": "Check system health. Returns database connection status. No auth required."
+          },
+          "response": []
+        }
+      ],
+      "description": "System health and status endpoints."
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8008/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "project_id",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": ""
+    }
+  ]
+}
