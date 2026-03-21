@@ -164,10 +164,28 @@ class UserDetailView(TenantQuerysetMixin, APIView):
 
     def patch(self, request, user_id):
         user = self._get_user(user_id)
+        old_values = {field: getattr(user, field) for field in request.data if hasattr(user, field)}
         serializer = UserUpdateSerializer(user, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
         cache.delete(f'user_profile:{user_id}')  # invalidate cached profile
+
+        changes = {}
+        for field, old_val in old_values.items():
+            new_val = getattr(user, field)
+            if str(old_val) != str(new_val):
+                changes[field] = {'old': str(old_val), 'new': str(new_val)}
+
+        if changes:
+            log_activity(
+                tenant=request.user.tenant,
+                user=request.user,
+                action='update',
+                entity_type='user',
+                entity_id=user.id,
+                changes=changes,
+            )
+
         return Response(UserSerializer(user).data)
 
     def delete(self, request, user_id):
